@@ -10,7 +10,7 @@ on:
 
 env:
   # Exact PR head to package; bump to rebuild.
-  PACKAGE_REF: ea864ef936dba2dc240314f9750a91703ed3063c
+  PACKAGE_REF: 279801d3d6399c8059405272763c38561244a3e8
 
 permissions:
   contents: read
