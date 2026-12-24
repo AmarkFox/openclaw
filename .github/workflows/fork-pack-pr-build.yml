@@ -8,10 +8,6 @@ on:
     paths: [.github/workflows/fork-pack-pr-build.yml]
   workflow_dispatch:
 
-env:
-  # Exact PR head to package; bump to rebuild.
-  PACKAGE_REF: 279801d3d6399c8059405272763c38561244a3e8
-
 permissions:
   contents: read
 
@@ -19,6 +15,17 @@ jobs:
   pack:
     runs-on: ubuntu-24.04
     timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        # Exact refs to package; bump to rebuild. "base" is the PR's merge base for a same-code control.
+        include:
+          - name: base
+            ref: 5445a717b19d90a26f47b16117c809aec7d169d8
+          - name: head
+            ref: b4db8812f03e21c2ef5bcd3eb495f8e2f2e3fd53
+    env:
+      PACKAGE_REF: ${{ matrix.ref }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -50,6 +57,6 @@ jobs:
           (cd "$RUNNER_TEMP/pack" && sha256sum openclaw-pr-build.tgz > SHA256SUMS && cat SHA256SUMS SOURCE_SHA)
       - uses: actions/upload-artifact@v4
         with:
-          name: openclaw-pr-build
+          name: openclaw-pr-build-${{ matrix.name }}
           path: ${{ runner.temp }}/pack/
           retention-days: 14
