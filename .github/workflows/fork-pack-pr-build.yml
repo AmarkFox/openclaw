@@ -23,7 +23,7 @@ jobs:
           - name: base
             ref: 5445a717b19d90a26f47b16117c809aec7d169d8
           - name: head
-            ref: b4db8812f03e21c2ef5bcd3eb495f8e2f2e3fd53
+            ref: 48c1478e56813deda99e646bf2ed12499e5917d4
     env:
       PACKAGE_REF: ${{ matrix.ref }}
     steps:
