@@ -3,9 +3,6 @@
 name: Fork pack PR build
 
 on:
-  push:
-    branches: [ci/pack-pr167798]
-    paths: [.github/workflows/fork-pack-pr-build.yml]
   workflow_dispatch:
 
 permissions:
@@ -18,10 +15,9 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        # Exact refs to package; bump to rebuild. "base" is the PR's merge base for a same-code control.
+        # Exact ref to package; bump it, push, then run the workflow by hand. The merge-base
+        # control package is already built, so only the PR head is packaged.
         include:
-          - name: base
-            ref: 5445a717b19d90a26f47b16117c809aec7d169d8
           - name: head
             ref: 3ab81772a38dca4041433c9804151293c5fe827a
     env:
