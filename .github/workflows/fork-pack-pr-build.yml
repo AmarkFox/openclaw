@@ -19,7 +19,7 @@ jobs:
         # control package is already built, so only the PR head is packaged.
         include:
           - name: head
-            ref: 3ab81772a38dca4041433c9804151293c5fe827a
+            ref: 17f3c04cfd2347263b2fdfef832419945bea2539
     env:
       PACKAGE_REF: ${{ matrix.ref }}
     steps:
